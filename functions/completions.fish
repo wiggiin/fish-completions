@@ -167,13 +167,17 @@ Remove each name from the registry and delete its generated completion file."
     end
     set -l registry (_completions_registry)
     set -l target (_completions_target)
+    set -l names
     for name in $argv
+        contains -- $name $names; or set -a names $name
+    end
+    for name in $names
         if not test -f $registry; or not string match -rq '^'(string escape --style=regex $name)'\s' <$registry
             echo "completions: unknown completion '$name'" >&2
             return 1
         end
     end
-    for name in $argv
+    for name in $names
         string match -rv '^'(string escape --style=regex $name)'\s' <$registry >$registry.new
         mv $registry.new $registry
         rm -f $target/$name.fish
