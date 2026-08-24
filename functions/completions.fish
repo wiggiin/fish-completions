@@ -33,11 +33,7 @@ function _completions_registry
 end
 
 function _completions_target
-    if test -n "$XDG_DATA_HOME"
-        echo $XDG_DATA_HOME/fish/vendor_completions.d
-    else
-        echo $HOME/.local/share/fish/vendor_completions.d
-    end
+    echo $__fish_user_data_dir/vendor_completions.d
 end
 
 function _completions_list
